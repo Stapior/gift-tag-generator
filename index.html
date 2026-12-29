@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
 <meta name="printables:app" content="https://www.printables.com/app/97edoNO">
-<title>Gift tag generator</title>
+<title>Gift Tag Batch Generator</title>
 <meta name="description" content="Type names and download two-colour 3D printable gift tags as 3MF or STL. Runs in your browser, nothing is uploaded.">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#fff,#17181c);--ink:light-dark(#1b1a1d,#f1eff0);--mut:light-dark(#5e5a61,#b3aeb6);--line:light-dark(#d5d0d6,#434149);--field:light-dark(#fff,#222329);--red:#b3122d;--link:light-dark(#b3122d,#ff8b9c)}
@@ -42,7 +42,7 @@ button:disabled{opacity:.5;cursor:default}
 </style>
 </head>
 <body>
-<header><div class="hd"><div><h1 data-t="title">Gift tag generator</h1><p data-t="lead">Type the names, download a two-colour file for your 3D printer. Everything runs in your browser; nothing is uploaded.</p></div><select id="lang" aria-label="Language / Język"><option value="en">English</option><option value="pl">Polski</option></select></div></header>
+<header><div class="hd"><div><h1 data-t="title">Gift Tag Batch Generator</h1><p data-t="lead">Type the names, download a two-colour file for your 3D printer. Everything runs in your browser; nothing is uploaded.</p></div><select id="lang" aria-label="Language / Język"><option value="en">English</option><option value="pl">Polski</option></select></div></header>
 <main>
 <form id="f" onsubmit="return false">
   <h2 data-t="names">Names</h2>
@@ -61,7 +61,7 @@ Mia</textarea>
   <div class="two"><label><span data-t="cap">Letter height, mm</span><input type="number" id="cap" value="9" min="3" max="40" step="0.5"></label><label><span data-t="fat">Extra thickness, mm</span><input type="number" id="fat" value="0" min="0" max="1.5" step="0.1"></label>
     <label><span data-t="c1">Base colour</span><input type="color" id="c1" value="#f4efe2"></label><label><span data-t="c2">Text colour</span><input type="color" id="c2" value="#b3122d"></label></div>
   <h2 data-t="tag">Tag</h2>
-  <label><span data-t="shape">Shape</span> <select id="shape"><option value="tag" data-t="sTag">Label with cut corners</option><option value="rect" data-t="sRect">Rounded rectangle</option><option value="oval" data-t="sOval">Oval</option></select></label>
+  <label><span data-t="shape">Shape</span> <select id="shape"><option value="tag" data-t="sTag">Label with cut corners</option><option value="rect" data-t="sRect">Rounded rectangle</option><option value="oval" data-t="sOval">Oval</option><option value="tree" data-t="sTree">Christmas tree</option><option value="ball" data-t="sBall">Bauble</option><option value="star" data-t="sStar">Star</option></select></label>
   <div class="two"><label><span data-t="len">Length, mm</span><input type="number" id="len" value="76" min="30" max="200" step="1"></label><label><span data-t="hei">Height, mm</span><input type="number" id="hei" value="28" min="16" max="100" step="1"></label><label><span data-t="hole">Hole, mm</span><input type="number" id="hole" value="7" min="2" max="20" step="0.5"></label><label><span data-t="slit">Slit, mm</span> <small data-t="slitS">(0 = none)</small><input type="number" id="slit" value="3" min="0" max="10" step="0.5"></label></div>
   <h2 data-t="cols">Colours when printing</h2>
   <label><span data-t="how">Method</span> <select id="mode"><option value="change" data-t="mChange">One filament at a time, swap by hand</option><option value="multi" data-t="mMulti">Two filaments in the printer (1 = base, 2 = text)</option></select></label>
@@ -177,7 +177,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 {
 const $ = id => document.getElementById(id);
 const esc = s => s.replace(/[&<>"']/g, c => `&#${c.charCodeAt(0)};`);
-const DICT = {"en": {"cutw": "The hole or slit cuts the tag into pieces. Make it smaller or the tag bigger.", "room": "There is very little room for the text. Make the tag longer or the hole smaller.", "bed": "The tag does not fit on the bed.", "miss": "The font {0} has no: {1}. Another font will be used for these.", "thin": "Very thin letters, they may print badly: {0}. Increase the extra thickness or the letter height.", "empty": "This text is empty: {0}.", "plate": "Plate {0}: {1}", "get": "Download 3MF", "getn": "Download 3MF ({0} plates in a ZIP)", "info": "Tags: {0}. Thickness {1} mm, layers: {2}.", "none": "Type at least one name.", "h1": "Open the 3MF in PrusaSlicer and pick a profile with {0} mm layers (first layer {1} mm).", "h2": "Slice, then check in the preview that the colour change is at {0} mm. In other slicers, and for STL files, add it there by hand.", "h3": "Start with the base filament. The pause uses the M600 command, so check that your printer supports it. When it stops, load the text filament.", "h4": "Open the 3MF in PrusaSlicer with a printer profile for two or more filaments and {0} mm layers.", "h5": "Filament 1 is the base, filament 2 is the text.", "h6": "In other slicers use the STL files: load base and text together as one object with two parts.", "nb": "Base", "nt": "Text", "doc": "Gift tags", "tag": "tag", "f": "gift_tags", "pl": "plate", "fb": "base", "ft": "text", "mine": "My font", "bad": "This font could not be loaded. Choose a TTF, OTF or WOFF file.", "_title": "Gift tag generator", "_lead": "Type the names, download a two-colour file for your 3D printer. Everything runs in your browser; nothing is uploaded.", "_names": "Names", "_namesA": "Names, one per line", "_hint": "One tag per line. Use | to choose the line break yourself, e.g. Anna &amp;|Tom.", "_split": "First word smaller, above the name", "_text": "Text", "_font": "Font", "_own": "Your own font", "_ownS": "(TTF, OTF or WOFF file)", "_gIn": "Included", "_gSys": "From this computer", "_bold": "Bold", "_cap": "Letter height, mm", "_fat": "Extra thickness, mm", "_c1": "Base colour", "_c2": "Text colour", "_tag": "Tag", "_shape": "Shape", "_sTag": "Label with cut corners", "_sRect": "Rounded rectangle", "_sOval": "Oval", "_len": "Length, mm", "_hei": "Height, mm", "_hole": "Hole, mm", "_slit": "Slit, mm", "_slitS": "(0 = none)", "_cols": "Colours when printing", "_how": "Method", "_mChange": "One filament at a time, swap by hand", "_mMulti": "Two filaments in the printer (1 = base, 2 = text)", "_adv": "Layers and bed", "_lh": "Layer height, mm", "_fl": "First layer, mm", "_nb": "Base layers", "_nl": "Text layers", "_bw": "Bed width, mm", "_bd": "Bed depth, mm", "_reset": "Restore default settings", "_stl": "Download separate STLs (ZIP)", "_lic": "Font licences", "_licT": "The included fonts are unmodified and distributed under the SIL Open Font License 1.1."}, "pl": {"cutw": "Dziurka lub nacięcie rozcina zawieszkę na kawałki. Zmniejsz je albo powiększ zawieszkę.", "room": "Na napis zostaje bardzo mało miejsca. Wydłuż zawieszkę albo zmniejsz dziurkę.", "bed": "Zawieszka nie mieści się na stole.", "miss": "Czcionka {0} nie ma znaków: {1}. Będą wzięte z innej czcionki.", "thin": "Bardzo cienkie litery, mogą się źle wydrukować: {0}. Zwiększ dodatkową grubość lub wysokość liter.", "empty": "Ten napis jest pusty: {0}.", "plate": "Płyta {0}: {1}", "get": "Pobierz 3MF", "getn": "Pobierz 3MF (płyty w ZIP: {0})", "info": "Zawieszek: {0}. Grubość {1} mm, warstw: {2}.", "none": "Wpisz przynajmniej jedno imię.", "h1": "Otwórz plik 3MF w PrusaSlicerze i wybierz profil z warstwą {0} mm (pierwsza {1} mm).", "h2": "Po cięciu sprawdź na podglądzie zmianę koloru na {0} mm. W innym slicerze i dla plików STL dodaj ją tam ręcznie.", "h3": "Zacznij od filamentu na tło. Pauza korzysta z komendy M600, więc sprawdź, czy Twoja drukarka ją obsługuje. Gdy się zatrzyma, załóż filament na napis.", "h4": "Otwórz plik 3MF w PrusaSlicerze z profilem drukarki na co najmniej dwa filamenty i warstwą {0} mm.", "h5": "Filament 1 to tło, filament 2 to napis.", "h6": "W innym slicerze użyj plików STL: wczytaj tło i napis razem jako jeden obiekt z dwóch części.", "nb": "Tło", "nt": "Napis", "doc": "Zawieszki", "tag": "zawieszka", "f": "zawieszki", "pl": "plyta", "fb": "tlo", "ft": "napis", "mine": "Moja czcionka", "bad": "Nie udało się wczytać tej czcionki. Wybierz plik TTF, OTF lub WOFF.", "_title": "Generator zawieszek na prezenty", "_lead": "Wpisz imiona i pobierz dwukolorowy plik do druku 3D. Wszystko działa w przeglądarce, nic nie jest wysyłane.", "_names": "Imiona", "_namesA": "Imiona, każde w osobnej linii", "_hint": "Każda zawieszka w osobnej linii. Znak | sam wyznacza podział, np. Ania i|Tomek.", "_split": "Pierwsze słowo mniejsze, nad imieniem", "_text": "Napis", "_font": "Czcionka", "_own": "Własna czcionka", "_ownS": "(plik TTF, OTF lub WOFF)", "_gIn": "Wbudowane", "_gSys": "Z tego komputera", "_bold": "Pogrubiona", "_cap": "Wysokość liter, mm", "_fat": "Dodatkowa grubość, mm", "_c1": "Kolor tła", "_c2": "Kolor napisu", "_tag": "Zawieszka", "_shape": "Kształt", "_sTag": "Etykieta ze ściętymi rogami", "_sRect": "Zaokrąglony prostokąt", "_sOval": "Owal", "_len": "Długość, mm", "_hei": "Wysokość, mm", "_hole": "Dziurka, mm", "_slit": "Nacięcie, mm", "_slitS": "(0 = brak)", "_cols": "Kolory w druku", "_how": "Sposób", "_mChange": "Jeden filament, ręczna zmiana w trakcie", "_mMulti": "Dwa filamenty w drukarce (1 = tło, 2 = napis)", "_adv": "Warstwy i stół", "_lh": "Warstwa, mm", "_fl": "Pierwsza warstwa, mm", "_nb": "Warstwy tła", "_nl": "Warstwy napisu", "_bw": "Szerokość stołu, mm", "_bd": "Głębokość stołu, mm", "_reset": "Przywróć ustawienia początkowe", "_stl": "Pobierz osobne STL (ZIP)", "_lic": "Licencje czcionek", "_licT": "Wbudowane czcionki są niezmienione i udostępnione na licencji SIL Open Font License 1.1."}};
+const DICT = {"en": {"cutw": "The hole or slit cuts the tag into pieces. Make it smaller or the tag bigger.", "room": "There is very little room for the text. Make the tag longer or the hole smaller.", "bed": "The tag does not fit on the bed.", "miss": "The font {0} has no: {1}. Another font will be used for these.", "thin": "Very thin letters, they may print badly: {0}. Increase the extra thickness or the letter height.", "empty": "This text is empty: {0}.", "plate": "Plate {0}: {1}", "get": "Download 3MF", "getn": "Download 3MF ({0} plates in a ZIP)", "info": "Tags: {0}. Thickness {1} mm, layers: {2}.", "none": "Type at least one name.", "h1": "Open the 3MF in PrusaSlicer and pick a profile with {0} mm layers (first layer {1} mm).", "h2": "Slice, then check in the preview that the colour change is at {0} mm. In other slicers, and for STL files, add it there by hand.", "h3": "Start with the base filament. The pause uses the M600 command, so check that your printer supports it. When it stops, load the text filament.", "h4": "Open the 3MF in PrusaSlicer with a printer profile for two or more filaments and {0} mm layers.", "h5": "Filament 1 is the base, filament 2 is the text.", "h6": "In other slicers use the STL files: load base and text together as one object with two parts.", "nb": "Base", "nt": "Text", "doc": "Gift tags", "tag": "tag", "f": "gift_tags", "pl": "plate", "fb": "base", "ft": "text", "mine": "My font", "bad": "This font could not be loaded. Choose a TTF, OTF or WOFF file.", "_title": "Gift Tag Batch Generator", "_lead": "Type the names, download a two-colour file for your 3D printer. Everything runs in your browser; nothing is uploaded.", "_names": "Names", "_namesA": "Names, one per line", "_hint": "One tag per line. Use | to choose the line break yourself, e.g. Anna &amp;|Tom.", "_split": "First word smaller, above the name", "_text": "Text", "_font": "Font", "_own": "Your own font", "_ownS": "(TTF, OTF or WOFF file)", "_gIn": "Included", "_gSys": "From this computer", "_bold": "Bold", "_cap": "Letter height, mm", "_fat": "Extra thickness, mm", "_c1": "Base colour", "_c2": "Text colour", "_tag": "Tag", "_shape": "Shape", "_sTag": "Label with cut corners", "_sRect": "Rounded rectangle", "_sOval": "Oval", "_sTree": "Christmas tree", "_sBall": "Bauble", "_sStar": "Star", "_len": "Length, mm", "_hei": "Height, mm", "_hole": "Hole, mm", "_slit": "Slit, mm", "_slitS": "(0 = none)", "_cols": "Colours when printing", "_how": "Method", "_mChange": "One filament at a time, swap by hand", "_mMulti": "Two filaments in the printer (1 = base, 2 = text)", "_adv": "Layers and bed", "_lh": "Layer height, mm", "_fl": "First layer, mm", "_nb": "Base layers", "_nl": "Text layers", "_bw": "Bed width, mm", "_bd": "Bed depth, mm", "_reset": "Restore default settings", "_stl": "Download separate STLs (ZIP)", "_lic": "Font licences", "_licT": "The included fonts are unmodified and distributed under the SIL Open Font License 1.1."}, "pl": {"cutw": "Dziurka lub nacięcie rozcina zawieszkę na kawałki. Zmniejsz je albo powiększ zawieszkę.", "room": "Na napis zostaje bardzo mało miejsca. Wydłuż zawieszkę albo zmniejsz dziurkę.", "bed": "Zawieszka nie mieści się na stole.", "miss": "Czcionka {0} nie ma znaków: {1}. Będą wzięte z innej czcionki.", "thin": "Bardzo cienkie litery, mogą się źle wydrukować: {0}. Zwiększ dodatkową grubość lub wysokość liter.", "empty": "Ten napis jest pusty: {0}.", "plate": "Płyta {0}: {1}", "get": "Pobierz 3MF", "getn": "Pobierz 3MF (płyty w ZIP: {0})", "info": "Zawieszek: {0}. Grubość {1} mm, warstw: {2}.", "none": "Wpisz przynajmniej jedno imię.", "h1": "Otwórz plik 3MF w PrusaSlicerze i wybierz profil z warstwą {0} mm (pierwsza {1} mm).", "h2": "Po cięciu sprawdź na podglądzie zmianę koloru na {0} mm. W innym slicerze i dla plików STL dodaj ją tam ręcznie.", "h3": "Zacznij od filamentu na tło. Pauza korzysta z komendy M600, więc sprawdź, czy Twoja drukarka ją obsługuje. Gdy się zatrzyma, załóż filament na napis.", "h4": "Otwórz plik 3MF w PrusaSlicerze z profilem drukarki na co najmniej dwa filamenty i warstwą {0} mm.", "h5": "Filament 1 to tło, filament 2 to napis.", "h6": "W innym slicerze użyj plików STL: wczytaj tło i napis razem jako jeden obiekt z dwóch części.", "nb": "Tło", "nt": "Napis", "doc": "Zawieszki", "tag": "zawieszka", "f": "zawieszki", "pl": "plyta", "fb": "tlo", "ft": "napis", "mine": "Moja czcionka", "bad": "Nie udało się wczytać tej czcionki. Wybierz plik TTF, OTF lub WOFF.", "_title": "Generator zawieszek na prezenty", "_lead": "Wpisz imiona i pobierz dwukolorowy plik do druku 3D. Wszystko działa w przeglądarce, nic nie jest wysyłane.", "_names": "Imiona", "_namesA": "Imiona, każde w osobnej linii", "_hint": "Każda zawieszka w osobnej linii. Znak | sam wyznacza podział, np. Ania i|Tomek.", "_split": "Pierwsze słowo mniejsze, nad imieniem", "_text": "Napis", "_font": "Czcionka", "_own": "Własna czcionka", "_ownS": "(plik TTF, OTF lub WOFF)", "_gIn": "Wbudowane", "_gSys": "Z tego komputera", "_bold": "Pogrubiona", "_cap": "Wysokość liter, mm", "_fat": "Dodatkowa grubość, mm", "_c1": "Kolor tła", "_c2": "Kolor napisu", "_tag": "Zawieszka", "_shape": "Kształt", "_sTag": "Etykieta ze ściętymi rogami", "_sRect": "Zaokrąglony prostokąt", "_sOval": "Owal", "_sTree": "Choinka", "_sBall": "Bombka", "_sStar": "Gwiazdka", "_len": "Długość, mm", "_hei": "Wysokość, mm", "_hole": "Dziurka, mm", "_slit": "Nacięcie, mm", "_slitS": "(0 = brak)", "_cols": "Kolory w druku", "_how": "Sposób", "_mChange": "Jeden filament, ręczna zmiana w trakcie", "_mMulti": "Dwa filamenty w drukarce (1 = tło, 2 = napis)", "_adv": "Warstwy i stół", "_lh": "Warstwa, mm", "_fl": "Pierwsza warstwa, mm", "_nb": "Warstwy tła", "_nl": "Warstwy napisu", "_bw": "Szerokość stołu, mm", "_bd": "Głębokość stołu, mm", "_reset": "Przywróć ustawienia początkowe", "_stl": "Pobierz osobne STL (ZIP)", "_lic": "Licencje czcionek", "_licT": "Wbudowane czcionki są niezmienione i udostępnione na licencji SIL Open Font License 1.1."}};
 let lang = 'en'; const tr = (k, ...a) => DICT[lang][k].replace(/\{(\d)\}/g, (_, i) => a[i]);
 const pl = (n, d = 2) => { const t = (+n.toFixed(d)).toString(); return lang === 'pl' ? t.replace('.', ',') : t; };
 const K = 24;            // pikseli na mm przy zamianie liter na kontury
@@ -325,10 +325,42 @@ function prism(regs, z0, z1) {
 
 // ---------- Zawieszka ----------
 const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+const HANG = { tree: [66, 78], ball: [60, 68], star: [76, 82] }, FLAT = [76, 28];
+function rounded(p, r) {
+  const n = p.length, m = (a, b) => [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  cx.beginPath(); cx.moveTo(...m(p[n - 1], p[0]));
+  p.forEach((q, i) => cx.arcTo(...q, ...m(q, p[(i + 1) % n]), r)); cx.closePath(); cx.fill();
+}
+function hanging(s, W, h, ox, oy) {
+  const x = s.len / 2, y = s.hei / 2, R = s.hole / 2 + 3, hy = R - y, top = hy + s.hole / 2 + 1, t = y - top;
+  cx.setTransform(K, 0, 0, K, ox, oy);
+  cx.beginPath(); cx.arc(0, hy, R, 0, 7); cx.fill();
+  let hw, a, b;
+  if (s.shape === 'ball') {
+    cx.beginPath(); cx.ellipse(0, top + t / 2, x, t / 2, 0, 0, 7); cx.fill();
+    const c = Math.min(R + 1, x * .5); cx.fillRect(-c, hy + s.hole / 2 + 1.5, 2 * c, 5);
+    hw = x * .8; a = top + t * .24; b = top + t * .76;
+  } else if (s.shape === 'tree') {
+    const side = [[Math.min(R * .75, x * .3), 0], [x * .58, .34], [x * .36, .34], [x * .82, .62], [x * .58, .62], [x, .9], [x * .2, .9], [x * .2, 1]].map(q => [q[0], top + q[1] * t]);
+    rounded([...side, ...side.slice().reverse().map(q => [-q[0], q[1]])], 1.6);
+    hw = x * .56; a = top + t * .47; b = top + t * .87;
+  } else {
+    const sx = x / .951, sy = t / 1.809, c = top + sy, p = [];
+    for (let i = 0; i < 10; i++) { const k = i % 2 ? .58 : 1, g = i * Math.PI / 5; p.push([k * sx * Math.sin(g), c - k * sy * Math.cos(g)]); }
+    rounded(p, 2); const n = Math.min(R * .6, x * .3); cx.fillRect(-n, top, 2 * n, sy * .24);
+    hw = sx * .52; a = c - sy * .36; b = c + sy * .42;
+  }
+  cx.globalCompositeOperation = 'destination-out';
+  cx.beginPath(); cx.arc(0, hy, s.hole / 2, 0, 7); cx.fill();
+  if (s.slit) { cx.lineWidth = s.slit; cx.beginPath(); cx.moveTo(0, hy); cx.lineTo(R + 3, hy); cx.stroke(); }
+  cx.globalCompositeOperation = 'source-over';
+  return { regs: regions(contours(cx, W, h, ox, oy)), x0: -hw, x1: hw, tall: b - a, cy: (a + b) / 2 };
+}
 function plate(s) {
   const L = s.len, H = s.hei, W = Math.ceil((L + 4) * K), h = Math.ceil((H + 4) * K), hx = s.hole / 2 + (s.shape === 'oval' ? 5 : 6) - L / 2;
   cv.width = W; cv.height = h;
   const ox = W / 2, oy = h / 2;
+  if (HANG[s.shape]) return hanging(s, W, h, ox, oy);
   cx.setTransform(K, 0, 0, K, ox, oy); cx.beginPath();
   const x = L / 2, y = H / 2;
   if (s.shape === 'oval') cx.ellipse(0, 0, x, y, 0, 0, 7);
@@ -361,14 +393,14 @@ function letters(name, s, box) {
   for (let k = 1; t > box.tall * K && k > .1;) { k *= .97; ls = measure(k); t = total(ls); }
   const W = Math.ceil(s.len * K) + 8, H = Math.ceil(s.hei * K) + 8, mid = W / 2 + (box.x0 + box.x1) / 2 * K;
   cv.width = W; cv.height = H; cx.setTransform(1, 0, 0, 1, 0, 0); cx.lineJoin = 'round'; cx.lineWidth = s.fat * K;
-  let y = H / 2 - t / 2, thin = Infinity, small = Infinity;
+  let y = H / 2 - t / 2 + (box.cy || 0) * K, thin = Infinity, small = Infinity;
   for (const l of ls) {
     cx.font = font(l.px); const x = mid - l.w / 2 + l.l;
     cx.fillText(l.t, x, y + l.u); if (s.fat) cx.strokeText(l.t, x, y + l.u);
     y += l.h + gap * K; small = Math.min(small, l.px * cap / K);
   }
   const loops = contours(cx, W, H, W / 2, H / 2);
-  let cut = H / 2 - t / 2;
+  let cut = H / 2 - t / 2 + (box.cy || 0) * K;
   for (const l of ls) {
     const top = (H / 2 - cut) / K + gap / 2, bot = (H / 2 - cut - l.h) / K - gap / 2; let A = 0, P = 0;
     for (const q of loops) if (q[0][1] < top && q[0][1] >= bot) { A += area(q); q.forEach((p, i) => { const r = q[(i + 1) % q.length]; P += Math.hypot(p[0] - r[0], p[1] - r[1]); }); }
@@ -517,7 +549,9 @@ $('fontfile').onchange = async e => {
     $('font').value = name; show();
   } catch { $('warn').innerHTML = `<li>${tr('bad')}</li>`; }
 };
-$('reset').onclick = () => { const n = $('names').value; put(first); $('names').value = n; show(); };
+let was = $('shape').value;
+$('shape').addEventListener('change', () => { const n = $('shape').value; if (HANG[n] || HANG[was]) [$('len').value, $('hei').value] = HANG[n] || FLAT; was = n; show(); });
+$('reset').onclick = () => { const n = $('names').value; put(first); $('names').value = n; was = $('shape').value; show(); };
 function setLang(l) {
   lang = DICT[l] ? l : 'en'; $('lang').value = lang; document.documentElement.lang = lang; document.title = tr('_title');
   document.querySelectorAll('[data-t]').forEach(e => { e.innerHTML = tr('_' + e.dataset.t); });

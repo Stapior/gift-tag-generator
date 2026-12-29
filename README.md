@@ -1,10 +1,10 @@
-# Gift tag generator
+# Gift Tag Batch Generator
 
-Type names and download two-colour gift tags for your 3D printer, as one 3MF plate or as separate STL files. English and Polish.
+Paste your whole gift list and download print-ready plates of two-colour name tags for your 3D printer, as 3MF or as separate STL files. English and Polish.
 
 Everything runs in the browser from one file, `index.html`. Nothing is uploaded, and it also works offline.
 
-- Three tag shapes, adjustable size, hole and slit
+- Six tag shapes (label, rectangle, oval, Christmas tree, bauble, star), adjustable size, hole and slit
 - Four included fonts, fonts from your computer, or your own TTF, OTF or WOFF file
 - One filament at a time with a colour change (M600), or two filaments in the printer
 - Splits the tags over several plates when they do not fit on one
